@@ -12,6 +12,7 @@ import { Libro } from './libros/entities/libro.entity';
 import { CategoriaModule } from './categoria/categoria.module';
 import { Categoria } from './categoria/entities/categoria.entity';
 import { PrestamosModule } from './prestamos/prestamos.module';
+import { Prestamo } from './prestamos/entities/prestamo.entity';
 import { ProductoModule } from './producto/producto.module';
 import { Producto } from './producto/entities/producto.entity';
 
@@ -28,7 +29,7 @@ import { Producto } from './producto/entities/producto.entity';
         username: configService.get('DB_USER'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
-        entities: [Usuario, Persona, Libro, Categoria, Producto],
+        entities: [Usuario, Persona, Libro, Categoria, Prestamo, Producto],
         synchronize: false,
       }),
     }),

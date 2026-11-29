@@ -2,7 +2,9 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { ProductoService } from './producto.service';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('producto')
 @Controller('producto')
 export class ProductoController {
   constructor(private readonly productoService: ProductoService) {}
@@ -32,4 +34,3 @@ export class ProductoController {
     return this.productoService.remove(+id);
   }
 }
-

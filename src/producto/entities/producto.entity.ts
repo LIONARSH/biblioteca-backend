@@ -6,7 +6,7 @@ export class Producto {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column()
+  @Column({ type: 'varchar', length: 250 })
   nombre!: string;
 
   @Column({ type: 'decimal', precision: 10, scale: 2, default: 0 })
@@ -15,17 +15,22 @@ export class Producto {
   @Column({ type: 'int', default: 0 })
   stock!: number;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ type: 'varchar', length: 250, nullable: true })
+  image?: string;
+
+  @Column({ type: 'varchar', length: 250, nullable: true })
   imagen?: string;
 
-  @Column({ type: 'varchar', nullable: true, default: 'COMPLETO' })
-  estado?: string;
+  @Column({ type: 'text', nullable: true })
+  descripcion?: string;
+
+  @Column({ type: 'boolean', default: true })
+  estado!: boolean;
 
   @Column({ type: 'int', nullable: true })
   categoria_id?: number;
 
-  @ManyToOne(() => Categoria, { nullable: true, onDelete: 'SET NULL' })
+  @ManyToOne(() => Categoria, (categoria) => categoria.producto, { nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'categoria_id' })
   categoria?: Categoria;
 }
-

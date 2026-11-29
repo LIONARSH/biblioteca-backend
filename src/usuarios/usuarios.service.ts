@@ -13,6 +13,11 @@ export class UsuariosService {
   ) {}
 
   async create(createUsuarioDto: CreateUsuarioDto) {
+    if (createUsuarioDto.name && !createUsuarioDto.nombre) {
+      createUsuarioDto.nombre = createUsuarioDto.name;
+    } else if (createUsuarioDto.nombre && !createUsuarioDto.name) {
+      createUsuarioDto.name = createUsuarioDto.nombre;
+    }
     // Generar el hash de la contraseña antes de guardar
     const salt = await bcrypt.genSalt();
     createUsuarioDto.password = await bcrypt.hash(createUsuarioDto.password, salt);

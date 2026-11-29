@@ -1,20 +1,21 @@
-import { Controller, Post, Body, UnauthorizedException, UseGuards, Request } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
+import { RegisterAuthDto } from './dto/register-auth.dto';
+import { LoginAuthDto } from './dto/login-auth.dto';
 import { AuthService } from './auth.service';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('auth')
 @Controller('auth')
 export class AuthController {
   constructor(private authService: AuthService) {}
 
+  @Post('register')
+  registerUser(@Body() userObj: RegisterAuthDto) {
+    return this.authService.funRegister(userObj);
+  }
+
   @Post('login')
-  async login(@Body() body: any) {
-    // 1. Validamos que el usuario exista y la pass sea correcta
-    const user = await this.authService.validateUser(body.email, body.password);
-    
-    if (!user) {
-      throw new UnauthorizedException('Credenciales incorrectas');
-    }
-    
-    // 2. Si es correcto, generamos el token
-    return this.authService.login(user);
+  login(@Body() credenciales: LoginAuthDto) {
+    return this.authService.login(credenciales);
   }
 }

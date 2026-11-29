@@ -1,23 +1,28 @@
 import { Entity, Column, PrimaryGeneratedColumn, OneToOne } from 'typeorm';
 import { Persona } from '../persona/entities/persona.entity';
-@Entity('usuarios') 
+
+@Entity('usuarios')
 export class Usuario {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column()
-  nombre!: string;
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  nombre?: string;
 
-  @Column({ unique: true })
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  name?: string;
+
+  @Column({ type: 'varchar', length: 255, unique: true })
   email!: string;
 
-  @Column()
+  @Column({ type: 'varchar', length: 200 })
   password!: string;
 
   @Column({ nullable: true })
-  edad!: number; 
+  edad?: number;
 
-  // Eliminamos 'persona: any' y dejamos solo la relación correcta:
-  @OneToOne(() => Persona, (persona) => persona.usuario)
-  persona!: Persona; // Asegúrate que el tipo sea la Clase, no 'any'
+  @OneToOne(() => Persona, (persona) => persona.usuario, { cascade: true, nullable: true })
+  persona?: Persona;
 }
+
+export { Usuario as User };
