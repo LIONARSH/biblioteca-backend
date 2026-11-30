@@ -1,15 +1,21 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { forwardRef } from '@nestjs/common';
 import { Libro } from '../../libros/entities/libro.entity';
+import { Producto } from '../../producto/entities/producto.entity';
 
 @Entity('categorias')
 export class Categoria {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column()
+  @Column({ type: 'varchar', length: 50 })
   nombre!: string;
 
-@OneToMany(() => Libro, (libro) => libro.categoria)
-libros!: Libro[];
+  @Column({ type: 'text', nullable: true })
+  detalle?: string;
+
+  @OneToMany(() => Libro, (libro) => libro.categoria)
+  libros!: Libro[];
+
+  @OneToMany(() => Producto, (producto) => producto.categoria)
+  producto!: Producto[];
 }

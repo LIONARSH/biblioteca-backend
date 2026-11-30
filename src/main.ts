@@ -14,9 +14,11 @@ async function bootstrap() {
 
   // Configuración de Swagger
   const config = new DocumentBuilder()
-    .setTitle('API Biblioteca')
-    .setDescription('Documentación de la API de mi proyecto de Programación Web')
+    .addBearerAuth()
+    .setTitle('Backend API Nest - Biblioteca')
+    .setDescription('Documentación de la API del Sistema de Biblioteca')
     .setVersion('1.0')
+    .addTag('Api Rest')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
