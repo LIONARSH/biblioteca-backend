@@ -12,8 +12,25 @@ export class ProductoService {
     private productoRepository: Repository<Producto>,
   ) {}
 
+  queryBuilder(alias: string) {
+    return this.productoRepository.createQueryBuilder(alias);
+  }
+
   create(createProductoDto: CreateProductoDto) {
-    return this.productoRepository.save(createProductoDto);
+    const dataToSave: any = { ...createProductoDto };
+    if (createProductoDto.categoriaId && !dataToSave.categoria_id) {
+      dataToSave.categoria_id = createProductoDto.categoriaId;
+    }
+    if (createProductoDto.image && !dataToSave.imagen) {
+      dataToSave.imagen = createProductoDto.image;
+    }
+    if (createProductoDto.imagen && !dataToSave.image) {
+      dataToSave.image = createProductoDto.imagen;
+    }
+    if (typeof dataToSave.precio === 'string') {
+      dataToSave.precio = parseFloat(dataToSave.precio);
+    }
+    return this.productoRepository.save(dataToSave);
   }
 
   findAll() {
@@ -29,11 +46,17 @@ export class ProductoService {
   }
 
   update(id: number, updateProductoDto: UpdateProductoDto) {
-    return this.productoRepository.update(id, updateProductoDto);
+    const dataToUpdate: any = { ...updateProductoDto };
+    if (updateProductoDto.categoriaId && !dataToUpdate.categoria_id) {
+      dataToUpdate.categoria_id = updateProductoDto.categoriaId;
+    }
+    if (typeof dataToUpdate.precio === 'string') {
+      dataToUpdate.precio = parseFloat(dataToUpdate.precio);
+    }
+    return this.productoRepository.update(id, dataToUpdate);
   }
 
   remove(id: number) {
     return this.productoRepository.delete(id);
   }
 }
-

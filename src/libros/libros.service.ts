@@ -11,6 +11,10 @@ export class LibrosService {
     private librosRepository: Repository<Libro>,
   ) {}
 
+  queryBuilder(alias: string) {
+    return this.librosRepository.createQueryBuilder(alias);
+  }
+
   // CREATE
   create(createLibroDto: CreateLibroDto) {
     const libro = this.librosRepository.create({
