@@ -1,4 +1,5 @@
 import { Body, Controller, Post } from '@nestjs/common';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { RegisterAuthDto } from './dto/register-auth.dto';
 import { LoginAuthDto } from './dto/login-auth.dto';
 import { AuthService } from './auth.service';
@@ -17,5 +18,10 @@ export class AuthController {
   @Post('login')
   login(@Body() credenciales: LoginAuthDto) {
     return this.authService.login(credenciales);
+  }
+
+  @Post('forgot-password')
+  async forgotPassword(@Body() dto: ForgotPasswordDto) {
+    return this.authService.resetPassword(dto);
   }
 }

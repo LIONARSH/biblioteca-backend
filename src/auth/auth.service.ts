@@ -5,6 +5,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Usuario } from '../usuarios/usuario.entity';
 import { Repository } from 'typeorm';
 import { RegisterAuthDto } from './dto/register-auth.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { hash, compare } from 'bcrypt';
 
 @Injectable()
@@ -25,6 +26,18 @@ export class AuthService {
       userToSave.nombre = objUser.name;
     }
     return this.userRepository.save(userToSave);
+  }
+
+  async resetPassword(dto: ForgotPasswordDto) {
+    const { email, newPassword } = dto;
+    const user = await this.userRepository.findOne({ where: { email } });
+    if (!user) {
+      throw new HttpException('Usuario no encontrado', 404);
+    }
+    const hashed = await hash(newPassword, 12);
+    user.password = hashed;
+    await this.userRepository.save(user);
+    return { message: 'Password updated successfully' };
   }
 
   async login(credenciales: LoginAuthDto) {
